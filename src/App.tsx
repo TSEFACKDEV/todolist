@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 type Todo = {
   id: number;
@@ -6,9 +6,19 @@ type Todo = {
   completed: boolean;
 };
 
+
 const App = () => {
-  const [todos, setTodos] = useState<Todo[]>([]);
+  // Charger les todos depuis le localStorage au démarrage
+  const [todos, setTodos] = useState<Todo[]>(() => {
+    const saved = localStorage.getItem("todos");
+    return saved ? JSON.parse(saved) : [];
+  });
   const [inputText, setInputText] = useState<string>("");
+
+  // Sauvegarder les todos dans le localStorage à chaque modification
+  useEffect(() => {
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }, [todos]);
 
 
   const addTodo = () => {
